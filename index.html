@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cajero Automático</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="atm-container">
+    <h1>💳 Cajero Automático</h1>
+
+    <!-- Pantalla de login -->
+    <div id="login-screen" class="screen active">
+      <h2>Ingrese sus datos</h2>
+      <input type="text" id="card-number" placeholder="Número de tarjeta">
+      <input type="password" id="pin" placeholder="PIN">
+      <button onclick="login()">Ingresar</button>
+      <p id="login-message" class="message"></p>
+    </div>
+
+    <!-- Menú principal -->
+    <div id="menu-screen" class="screen">
+      <h2>Bienvenido, <span id="user-name"></span></h2>
+      <button onclick="checkBalance()">Consultar saldo</button>
+      <button onclick="showWithdraw()">Retirar dinero</button>
+      <button onclick="showDeposit()">Depositar dinero</button>
+      <button onclick="showHistory()">Historial</button>
+      <button onclick="logout()">Cerrar sesión</button>
+      <p id="balance" class="info"></p>
+      <div id="transactions"></div>
+    </div>
+
+    <!-- Pantalla de retiro -->
+    <div id="withdraw-screen" class="screen">
+      <h2>Retirar dinero</h2>
+      <input type="number" id="withdraw-amount" placeholder="Monto a retirar">
+      <button onclick="withdraw()">Confirmar</button>
+      <button onclick="goMenu()">Volver</button>
+      <p id="withdraw-message" class="message"></p>
+    </div>
+
+    <!-- Pantalla de depósito -->
+    <div id="deposit-screen" class="screen">
+      <h2>Depositar dinero</h2>
+      <input type="number" id="deposit-amount" placeholder="Monto a depositar">
+      <button onclick="deposit()">Confirmar</button>
+      <button onclick="goMenu()">Volver</button>
+      <p id="deposit-message" class="message"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
